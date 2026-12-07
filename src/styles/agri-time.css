@@ -1,0 +1,71 @@
+/* Time & Visits (pages/agri/TimeVisits.tsx). Theme tokens only; containers decide the layout. */
+
+.tv-staff{width:auto;min-width:170px;height:34px;border-radius:999px}
+.tv-gap{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tv-lead{margin:0;max-width:72ch;font-size:13px;line-height:1.6;color:var(--body)}
+
+/* week navigation */
+.tv-weeknav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tv-weeknav b{margin-right:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.tv-week-empty{font-size:11.5px;color:var(--faint)}
+.tv-scroll{overflow-x:auto;padding-bottom:2px}
+.tv-scroll>.ag-week{min-width:760px}
+
+/* check with a visible label */
+.tv-check{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--body);cursor:pointer;user-select:none}
+.tv-checks{display:flex;gap:18px;flex-wrap:wrap;grid-column:1 / -1}
+.tv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px}
+
+/* running timer */
+.tv-timer{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tv-timer b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:34px;font-weight:600;letter-spacing:-1px;color:var(--ink);line-height:1}
+.tv-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);align-self:center;
+  animation:tvPulse 1.6s ease-in-out infinite}
+@keyframes tvPulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* stats row */
+.tv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@container page (max-width:760px){.tv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* capacity */
+.tv-cap-item{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid var(--border);animation:rowIn .3s var(--ease) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+.tv-cap-item:first-child{border-top:0;padding-top:2px}
+.tv-cap-item .ag-cap-bar>i{width:100%}
+.tv-cap-num{text-align:right}
+.tv-cap-num b{display:block;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;color:var(--ink)}
+.tv-cap-num small{font-size:11.5px;color:var(--faint)}
+.tv-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.tv-legend span{display:inline-flex;align-items:center;gap:7px}
+.tv-legend i{width:12px;height:12px;border-radius:4px;flex:none}
+.tv-legend i.is-jobs{background:var(--accent);opacity:.85}
+.tv-legend i.is-visits{background:color-mix(in oklab,var(--accent) 55%,var(--surface-2))}
+.tv-legend i.is-travel{background:color-mix(in oklab,var(--warn) 45%,var(--surface-2))}
+.tv-legend i.is-mark{width:2px;height:14px;border-radius:1px;background:var(--ink)}
+@container page (max-width:760px){.tv-cap-num{text-align:left}}
+
+/* visit planning */
+.tv-regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.tv-region{cursor:pointer;transition:border-color .2s var(--ease)}
+.tv-region:hover{border-color:var(--border-strong)}
+.tv-region.is-on{border-color:var(--accent-line)}
+.tv-stop{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border)}
+.tv-stop:first-of-type{border-top:0}
+.tv-stop>div{flex:1;min-width:0}
+.tv-stop b{display:block;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-stop small{display:block;font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-pair{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:var(--accent-faint);border:1px solid var(--accent-line)}
+.tv-pair p{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.tv-map{border-radius:var(--card-r,18px);overflow:hidden}
+
+/* fee calculator */
+.tv-calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 14px}
+.tv-econ{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:12px 0 2px}
+@container page (max-width:760px){.tv-econ{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tv-up{color:var(--ok)}
+.tv-down{color:var(--bad)}
+.tv-total .ui-td{font-weight:600;color:var(--ink)}
+
+@media (prefers-reduced-motion: reduce){
+  .tv-live,.tv-cap-item{animation:none}
+  .tv-region{transition:none}
+}

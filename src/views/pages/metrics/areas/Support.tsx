@@ -5,15 +5,15 @@ import * as M from "../model";
 import { Lollipop, TickGauge } from "../viz";
 import { sum, type AreaProps } from "./types";
 
-const CREW = ["Séamus Byrne", "Tom Walsh", "Niamh Cronin"];
-const SITES = ["Ó Riain, Glanmire", "Casey Builders", "Fitzgerald Heating", "Kelleher, Cobh", "Murphy, Douglas", "Walsh, Blarney", "Riverside Developments"];
+const CREW = ["Ciarán Hynes", "Orla Mannion", "Eoin Kilkelly"];
+const SITES = ["Joyce, Castletaylor", "Hehir, Ruan", "Kelly, Kilchreest", "Keane, Quin", "McInerney, Crusheen", "Moloney, Feakle", "Walsh, Moyard"];
 const SLA = 48;
 
 const clock = (h: number) => String(Math.floor(h)).padStart(2, "0") + ":" + (h % 1 >= 0.5 ? "30" : "00");
 const left = (hrs: number) => (hrs <= 0 ? `${Math.round(-hrs)}h over` : hrs < 1 ? `${Math.round(hrs * 60)} min` : hrs < 24 ? `${Math.floor(hrs)}h ${Math.round((hrs % 1) * 60)}m` : `${Math.floor(hrs / 24)}d ${Math.round(hrs % 24)}h`);
 
 /* Support: callbacks against target, the next visit up with a live countdown,
-   the open queue against its 48-hour promise, and first-visit fix. */
+   the open queue against its 48-hour promise, and how many are sorted first time. */
 export default function Support({ a, color, series }: AreaProps) {
   const [now, setNow] = useState(() => Date.now());
   const [sent, setSent] = useState<Record<string, boolean>>({});
@@ -28,7 +28,7 @@ export default function Support({ a, color, series }: AreaProps) {
     const start = new Date();
     return Array.from({ length: parseInt(a.metrics[0]?.[1] || "7", 10) || 7 }, (_, i) => {
       const due = start.getTime() + ([0.7, 2.4, 5.5, 20, 30, 41, -3][i % 7] + r()) * 3600000;
-      return { id: "cb" + i, site: SITES[i % SITES.length], cause: causes[Math.floor(r() * causes.length)] || "Install fault", who: CREW[i % CREW.length], due };
+      return { id: "cb" + i, site: SITES[i % SITES.length], cause: causes[Math.floor(r() * causes.length)] || "Scheme question", who: CREW[i % CREW.length], due };
     }).sort((x, y) => x.due - y.due);
   }, [a]);
 
@@ -115,11 +115,11 @@ export default function Support({ a, color, series }: AreaProps) {
       </div>
 
       <div className="ma-row ma-row-b is-sla">
-        <Card title="First-visit fix" meta="Fixed on the first visit, this month" style={{ "--i": 2 } as CSSProperties} actions={<Chip tone="ok">{a.metrics[1]?.[2]}</Chip>}>
+        <Card title="Sorted first time" meta="Sorted on the first call or visit, this month" style={{ "--i": 2 } as CSSProperties} actions={<Chip tone="ok">{a.metrics[1]?.[2]}</Chip>}>
           <TickGauge value={fix / 100} color={color}>
             <b>{a.metrics[1]?.[1]}</b>
-            <span>first-visit fix</span>
-            <em>{a.metrics[2]?.[1]} warranty cost</em>
+            <span>sorted first time</span>
+            <em>{a.metrics[2]?.[1]} {a.metrics[2]?.[0]?.toLowerCase()}</em>
           </TickGauge>
         </Card>
 
@@ -143,11 +143,11 @@ export default function Support({ a, color, series }: AreaProps) {
                   </span>
                   {sent[o.id] ? (
                     <Chip tone="ok" dot>
-                      Dispatched
+                      Assigned
                     </Chip>
                   ) : (
                     <Btn size="sm" variant={h <= 0 ? "primary" : "secondary"} onClick={() => setSent((s) => ({ ...s, [o.id]: true }))}>
-                      Dispatch
+                      Assign
                     </Btn>
                   )}
                 </div>

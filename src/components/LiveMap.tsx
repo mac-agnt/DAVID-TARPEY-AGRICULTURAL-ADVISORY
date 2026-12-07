@@ -444,7 +444,7 @@ export default function LiveMap({ places, sites = [], active = null, onActive, h
           {places.map((p) => (
             <li key={p.key}>
               {p.name}
-              {p.count != null ? ", " + p.count + " jobs" : ""}: {sites.filter((s) => s.place === p.key).map((s) => s.name + (s.van ? " (van on the way)" : "")).join(", ")}
+              {p.count != null ? ", " + p.count + (p.count === 1 ? " visit" : " visits") : ""}: {sites.filter((s) => s.place === p.key).map((s) => s.name + (s.van ? " (advisor on the way)" : "")).join(", ")}
             </li>
           ))}
         </ul>

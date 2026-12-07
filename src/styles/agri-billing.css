@@ -1,0 +1,58 @@
+/* Billing workspace (views/pages/agri/Billing.tsx). Theme tokens only; containers decide layout. */
+
+.agb-source{display:flex;align-items:center;gap:8px;flex-basis:100%;margin:0;font-size:12px;line-height:1.45;color:var(--faint)}
+.agb-tile{display:inline-grid;place-items:center;flex:none;border-radius:6px;border:1px solid var(--border);overflow:hidden}
+.agb-sage{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink)}
+
+/* ready to invoice */
+.agb-ready{display:flex;flex-direction:column;gap:12px}
+.agb-ready .ui-sec{margin-top:14px}
+.agb-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.agb-items{display:flex;flex-direction:column}
+.agb-item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--border);
+  transition:opacity .2s var(--ease)}
+.agb-item:first-child{border-top:0}
+.agb-item b{display:block;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agb-item small{display:flex;align-items:center;gap:8px;min-width:0;margin-top:3px;font-size:11.5px;color:var(--faint)}
+.agb-item small>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agb-item small .ag-link{font-size:11.5px}
+.agb-item.is-off{opacity:.55}
+.agb-amt{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;font-weight:500;color:var(--ink);text-align:right;white-space:nowrap}
+.agb-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border)}
+.agb-add{display:grid;grid-template-columns:minmax(0,1fr) 130px auto auto;gap:10px;align-items:end;padding:12px 0}
+@container page (max-width:620px){.agb-add{grid-template-columns:minmax(0,1fr)}}
+
+/* invoice review */
+.agb-inv-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:12px;color:var(--dim);text-align:right}
+.agb-big{font-size:22px;font-weight:600;letter-spacing:-.5px;color:var(--ink)}
+.agb-bill-to{padding-top:14px;font-size:13px}
+.agb-bill-to small{display:block;margin-bottom:3px;font-size:11.5px;color:var(--faint)}
+.agb-bill-to b{font-weight:600;color:var(--ink)}
+.agb-cover{display:flex;flex-direction:column}
+.agb-cover-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--border);font-size:13px;color:var(--body)}
+.agb-cover-row:first-child{border-top:0}
+.agb-cover-label{display:block;font-size:13px;font-weight:500;color:var(--ink)}
+.agb-cover-row .ag-small{margin-top:2px}
+.agb-link{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--dim)}
+.agb-link code{flex:1;min-width:0;font-family:var(--mono);font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* batch */
+.agb-scroll{overflow-x:auto}
+.agb-scroll>.ui-table{min-width:760px}
+.agb-batch-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--border)}
+.agb-totals{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+.agb-totals b{margin-left:6px;font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.agb-batch-foot .ag-faint{display:inline-flex;align-items:center;gap:5px;color:var(--ok)}
+.agb-ex{display:grid;grid-template-columns:minmax(0,1.3fr) 80px minmax(0,1.6fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--border)}
+.agb-ex:first-child{border-top:0}
+@container page (max-width:760px){.agb-ex{grid-template-columns:minmax(0,1fr)}}
+
+/* debtors and expenses */
+.agb-promise{display:inline-flex;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--accent-faint);font-size:11.5px;font-weight:500;color:var(--dim)}
+.agb-promise.is-broken{background:var(--warn-soft);color:var(--warn)}
+.agb-sub{display:block;margin-top:2px;font-size:11.5px;color:var(--faint)}
+.agb-sub.ag-warn{color:var(--warn)}
+
+@media (prefers-reduced-motion: reduce){
+  .agb-item{transition:none}
+}

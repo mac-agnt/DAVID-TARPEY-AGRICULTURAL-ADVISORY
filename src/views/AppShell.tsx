@@ -30,6 +30,16 @@ import AgentStudio from "./overlays/AgentStudio";
 import NewRecordDialog from "./overlays/NewRecordDialog";
 import CommandPalette from "./overlays/CommandPalette";
 import BackgroundGallery from "./overlays/BackgroundGallery";
+import ClientDesk from "./pages/agri/ClientDesk";
+import Jobs from "./pages/agri/Jobs";
+import TimeVisits from "./pages/agri/TimeVisits";
+import Billing from "./pages/agri/Billing";
+import Farmers from "./pages/agri/Farmers";
+import MyWork from "./pages/agri/MyWork";
+import FieldApp from "./pages/agri/FieldApp";
+import { AgriToast } from "./pages/agri/bits";
+import { useMe } from "./MeCard";
+import { useAgri } from "../logic/agri/store";
 
 type Props = { v: any };
 
@@ -70,6 +80,8 @@ function createMenu(v: any): MenuItem[] {
 }
 
 export default function AppShell({ v }: Props) {
+  const agri = useAgri();
+  const me = useMe();
   return (
     <>
     <div data-theme={v.theme} style={{"fontFamily":"var(--ui)","position":"relative","display":"flex","height":"calc(100 * var(--avh))","overflow":"hidden","background":"var(--bg)","color":"var(--ink)",...v.rootVars}}>
@@ -79,14 +91,14 @@ export default function AppShell({ v }: Props) {
       <nav data-rail-nav="1" style={css(v.railOuter)}>
         <div className={v.railOpen ? "rail-brand" : undefined} style={css(cat(v.railRowStyle, v.railOpen ? "" : "margin-bottom:18px"))}>
           <button className={cx("ix0", "ix1")} onClick={v.toggleRail} title={v.railLabel} style={{"width":"36px","height":"36px","flex":"none","border":"0","borderRadius":"var(--cta-r,11px)","background":"var(--accent-fill,var(--accent))","color":"var(--on-accent)","boxShadow":"var(--accent-glow,none)","cursor":"pointer","display":"flex","alignItems":"center","justifyContent":"center","fontSize":"13px","fontWeight":"600","padding":"0","transition":"transform .2s var(--ease)"}}>
-            {"K"}
+            {"DT"}
           </button>
           <span style={css(v.brandStyle)}>
             <span style={{"display":"block","fontSize":"15px","fontWeight":"600","letterSpacing":"-.3px","color":"var(--ink)"}}>
-              {"Kilbride Group"}
+              {"David Tarpey"}
             </span>
             <span style={{"display":"block","marginTop":"2px","fontSize":"9px","fontWeight":"500","letterSpacing":".16em","color":"var(--accent)"}}>
-              {"PULSE · OPERATIONS"}
+              {"AGRICULTURAL ADVISORY"}
             </span>
           </span>
           {v.railOpen && (
@@ -145,10 +157,10 @@ export default function AppShell({ v }: Props) {
               <MeMini />
               <span style={css(v.brandStyle)}>
                 <span style={{"display":"block","fontSize":"14px","fontWeight":"500","color":"var(--ink)"}}>
-                  {"Martin Kilbride"}
+                  {me.name}
                 </span>
                 <span style={{"display":"block","marginTop":"2px","fontSize":"12px","color":"var(--faint)"}}>
-                  {"Kilbride Group · Owner"}
+                  {me.view.label}
                 </span>
               </span>
             </div>
@@ -180,6 +192,12 @@ export default function AppShell({ v }: Props) {
           {v.rec?.isOntology && <RecordsOntology v={v} />}
           {v.rec?.isData && <RecordsData v={v} />}
           {v.rec?.isCustom && <RecordsCustom v={v} />}
+          {v.rec?.isFarmers && <Farmers v={v} />}
+          {v.agriPage === "ClientDesk" && <ClientDesk v={v} />}
+          {v.agriPage === "Jobs" && <Jobs v={v} />}
+          {v.agriPage === "TimeVisits" && <TimeVisits v={v} />}
+          {v.agriPage === "Billing" && <Billing v={v} />}
+          {v.agriPage === "MyWork" && <MyWork v={v} />}
           {v.isActivity && <Activity v={v} />}
           {v.act?.detailOpen && <ActivityDetail v={v} />}
           {v.isSettings && <Settings v={v} />}
@@ -211,6 +229,8 @@ export default function AppShell({ v }: Props) {
       {v.newRec?.open && <NewRecordDialog v={v} />}
       {v.paletteOpen && <CommandPalette v={v} />}
       {v.bgGallery?.open && <BackgroundGallery v={v} />}
+      {agri.role === "field" && <FieldApp />}
+      <AgriToast />
     </div>
     </>
   );

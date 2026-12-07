@@ -248,7 +248,7 @@ function IntegrationsPanel({ m, fixes, setFix, record, onReconnected }: {
   const tones = cards.map((it) => (fixes[it.name]?.connected ? "ok" : toneOfStyle(it.statusStyle)));
   const count = (t: Tone) => tones.filter((x) => x === t).length;
   const stats: [string, number, Tone | undefined][] = [
-    ["Connected", count("ok"), "ok"],
+    ["Connected (simulated)", count("ok"), "ok"],
     ["Read or write only", count("warn"), "warn"],
     ["Disconnected", count("bad"), "bad"],
     ["Not connected", count("neutral"), undefined],

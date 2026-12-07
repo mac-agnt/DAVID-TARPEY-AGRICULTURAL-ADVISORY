@@ -1,17 +1,19 @@
 /* Signatures (Work › Signatures): seed data for the e-sign tab.
    Re-skin per client like data.js: people, documents and wording all live here.
-   Times are minutes before the page loads, so the demo always reads as recent. */
+   Times are minutes before the page loads, so the demo always reads as recent.
+   Every person, farm and figure is fictional. The documents are sample office paperwork,
+   not statements of what any scheme or authority requires. */
 
 const D = 1440, H = 60;
 
 /* Who is signed in. Envelopes with this email show "Your turn to sign". */
-export const SIGN_ME = { name: "Martin Kilbride", email: "martin@kilbridegroup.ie" };
+export const SIGN_ME = { name: "David Tarpey", email: "david@tarpeyadvisory.ie" };
 
 /* One colour per signer, in the order they are added. Muted enough to read on dark and light. */
 export const SIGN_COLORS = ["#5b8def", "#d98a3a", "#a07ad6", "#2fa39a"];
 
 /* Shown in the audit trail next to each signer's IP. */
-export const SIGN_WHERE = "Cork, IE";
+export const SIGN_WHERE = "Galway, IE";
 
 /* Closing clauses every seeded document shares. */
 export const SIGN_COMMON_CLAUSES = [
@@ -20,195 +22,134 @@ export const SIGN_COMMON_CLAUSES = [
   ["Governing law", "This agreement is governed by the laws of Ireland. The parties submit to the jurisdiction of the Irish courts."]
 ];
 
-/* Documents render as real pages. `sides` label the two signature columns; `org`/`addr` set the letterhead. */
+/* Documents render as real pages. `sides` label the two signature columns; `org`/`addr` set the letterhead.
+   The practice's own side always says "Tarpey", which is how a new signer is put in the right column. */
 export const SIGN_DOCS = {
-  "trade-terms": {
-    title: "Trade Terms Agreement 2027", ref: "KB-TT-2027-014",
-    intro: "This agreement is made between Kilbride Group Ltd of Little Island, Cork (“Kilbride Group”) and Casey Builders Ltd of Carrigaline, Cork (“the Customer”). It sets the terms the Customer trades on for 2027.",
-    sides: ["For Kilbride Group Ltd", "For Casey Builders Ltd"],
+  "annual": {
+    title: "Annual Advisory Agreement 2027", ref: "DT-AA-2027-041",
+    intro: "This agreement is made between David Tarpey Agricultural Advisory of Gort, Co. Galway (“the Advisor”) and John Fahy of Ballymore Farm, Craughwell (“the Farmer”). It sets out the advisory work covered for 2027 and what it costs.",
+    sides: ["For David Tarpey Agricultural Advisory", "The Farmer"],
     clauses: [
-      ["Trade account", "Kilbride Group will hold a trade account for the Customer with a credit limit of €40,000. Orders that take the balance over the limit are held until payment clears or the limit is raised in writing."],
-      ["Discount tiers", "Tier two pricing applies from €40,000 of annual spend and tier three from €90,000. Spend is measured on paid invoices in the calendar year and reviewed each quarter."],
-      ["Payment", "Invoices are due thirty days from the end of the month of delivery. Kilbride Group may place the account on stop if any invoice is more than thirty days past due."],
-      ["Delivery", "Orders placed before 14:00 on a working day are delivered the next day anywhere in Cork city and county. Site deliveries need a named contact and safe access for a 7.5 tonne vehicle."],
-      ["Returns", "Unused stock in its original packaging can be returned within thirty days for credit, less a 10% handling charge. Special-order items cannot be returned."]
+      ["Work covered", "Preparing and lodging the Farmer's BISS and Eco-Scheme applications for 2027, one farm visit in the year, and advice by phone during office hours."],
+      ["Fee", "€520 a year plus VAT, invoiced in February. The invoice carries a card payment link, or it can be paid by bank transfer."],
+      ["Other work", "TAMS applications, planning, farm accounts and other one-off work are quoted separately and agreed before any work starts."],
+      ["The Farmer's part", "The Farmer sends the documents we ask for, such as lease agreements and herd records, by the dates we give. We can't lodge an application without them."],
+      ["Records", "We keep the farm records needed for this work in the Farmer's folder, and use them only for work the Farmer has agreed to."]
     ]
   },
-  "lease": {
-    title: "Lease Renewal, Unit 4 Ballincollig Business Park", ref: "HP-L-0447", org: "HEGARTY PROPERTY", addr: "South Mall, Cork",
-    intro: "This renewal is made between Hegarty Property Ltd of South Mall, Cork (“the Landlord”) and Kilbride Group Ltd of Little Island, Cork (“the Tenant”). It renews the lease of 1 February 2022 on the terms below.",
-    sides: ["For Hegarty Property Ltd", "For Kilbride Group Ltd"],
+  "planning-consent": {
+    title: "Planning Consent Letter, Tubber Road Farm", ref: "DT-PL-2026-019",
+    intro: "Declan Hession of Tubber Road Farm, Tubber, Gort (“the Applicant”) asks David Tarpey Agricultural Advisory (“the Agent”) to prepare and lodge a planning application for a slatted shed extension, and to deal with the planning office on the Applicant's behalf.",
+    sides: ["For David Tarpey Agricultural Advisory", "The Applicant"],
     clauses: [
-      ["Premises", "Unit 4, Ballincollig Business Park: a 1,850 sq m warehouse with trade counter, yard and twelve parking spaces, as outlined in red on the attached plan."],
-      ["Term", "Five years from 1 February 2027. The Tenant may end the lease at the end of year three by giving six months' written notice."],
-      ["Rent", "€148,000 a year plus VAT, paid quarterly in advance. Rent is reviewed to open market rent at the start of year four."],
-      ["Service charge", "The estate service charge is capped at €9,600 a year for the first three years and then follows actual cost."],
-      ["Repairs", "The Tenant keeps the interior in good repair. The Landlord stays responsible for the roof, the structure and the yard surface."]
+      ["Development", "A two-bay extension to the existing slatted shed, as shown on Quinn Drafting's drawings, revision B or later."],
+      ["Drawings", "Drawings are prepared by Quinn Drafting for the Agent. The Applicant confirms the site boundary shown on the site location map."],
+      ["Notices", "The Agent places the newspaper notice. The Applicant puts up the site notice on the date given and sends a photo of it to the office."],
+      ["Fees", "The council's application fee is paid by the Applicant. The Agent's fee is as quoted in the letter of 3 November."],
+      ["Withdrawal", "The Applicant may withdraw the application at any time by telling the Agent in writing. Work done up to then is charged at the quoted rate."]
     ]
   },
-  "supply": {
-    title: "Supply Agreement 2027", ref: "MPS-SA-2027-031", org: "MUNSTER PLUMBING SUPPLIES", addr: "Kinsale Road, Cork",
-    intro: "This agreement is made between Munster Plumbing Supplies Ltd of Kinsale Road, Cork (“the Supplier”) and Kilbride Group Ltd of Little Island, Cork (“the Customer”).",
-    sides: ["For Munster Plumbing Supplies Ltd", "For Kilbride Group Ltd"],
+  "tams-supplier": {
+    title: "TAMS Supplier Declaration", ref: "BAS-Q-4471", org: "BURREN AGRI SALES", addr: "Ennis Road, Gort",
+    intro: "This declaration goes with quotation BAS-Q-4471 from Burren Agri Sales Ltd (“the Supplier”) to Mary O'Connell of Kilmore Farm, Ardrahan (“the Applicant”), for use with the Applicant's TAMS application.",
+    sides: ["For Burren Agri Sales Ltd", "Received for the Applicant by David Tarpey Agricultural Advisory"],
     clauses: [
-      ["Products", "Boilers, cylinders, pipe and fittings listed in Schedule 1, delivered to the Customer's sites at Little Island, Ballincollig and Mallow."],
-      ["Pricing", "Schedule 1 prices are fixed for twelve months from 1 January 2027. Copper lines move monthly with the LME copper price."],
-      ["Volume rebate", "A 2.5% rebate applies to annual purchases above €600,000, paid as a credit note in February of the following year."],
-      ["Lead times", "Stock lines arrive within 48 hours of order. Non-stock lines arrive within ten working days unless the Supplier confirms otherwise in writing."],
-      ["Faulty goods", "Products meet the relevant IS EN standards. Faulty goods are replaced or credited within fourteen days of notice."]
+      ["Equipment", "One low emission slurry spreader, 2,500 gallon tanker with a 7.5 m trailing shoe, as described in the attached specification."],
+      ["Price", "€38,400 plus VAT, delivered to Kilmore Farm and set up on the Applicant's tractor."],
+      ["Validity", "The quotation holds for ninety days from the date above."],
+      ["Connection", "The Supplier confirms it is not connected to the Applicant by family or business, and that the quotation was prepared on the Supplier's normal terms."],
+      ["Delivery", "Delivery within eight weeks of a written order."]
     ]
   },
-  "credit": {
-    title: "Trade Credit Application", ref: "KB-CA-2026-118",
-    intro: "This application is made by Fitzgerald Heating Ltd, company number 584213, of Mallow Road, Cork (“the Applicant”) to Kilbride Group Ltd for a trade account.",
-    sides: ["Approved for Kilbride Group Ltd", "For the Applicant"],
+  "authorisation": {
+    title: "Farm Data Authorisation", ref: "DT-FA-2026-112",
+    intro: "This form is made by the farmer named below (“the Farmer”) for David Tarpey Agricultural Advisory (“the Advisor”), so the Advisor can prepare the Farmer's scheme applications.",
+    sides: ["For David Tarpey Agricultural Advisory", "The Farmer"],
     clauses: [
-      ["Credit requested", "A limit of €15,000 on thirty-day terms, for plumbing and heating supplies collected from the trade counter or delivered to site."],
-      ["References", "Bank: AIB, Patrick Street, Cork. Trade: Munster Plumbing Supplies and Cork Electrical Wholesale, both trading with the Applicant since 2019."],
-      ["Retention of title", "Goods remain the property of Kilbride Group until they are paid for in full, even where they have been fitted."],
-      ["Late payment", "Overdue balances carry interest under the European Communities (Late Payment in Commercial Transactions) Regulations 2012."],
-      ["Credit checks", "The Applicant agrees to Kilbride Group running credit checks and sharing payment history with credit reference agencies."]
+      ["What it covers", "The Advisor may view the Farmer's scheme records and maps on AgFood and prepare applications the Farmer has agreed to."],
+      ["What it doesn't cover", "The Advisor won't lodge anything the Farmer hasn't agreed to, and won't share the Farmer's records with anyone else without asking."],
+      ["Ending it", "The Farmer can end this authorisation at any time by telling the office in writing."]
+    ]
+  },
+  "drafting": {
+    title: "Drafting Services Agreement 2027", ref: "QD-SA-2027-006", org: "QUINN DRAFTING", addr: "Main Street, Loughrea",
+    intro: "This agreement is made between Quinn Drafting (“the Draftsperson”) and David Tarpey Agricultural Advisory (“the Practice”) for farm building drawings in 2027.",
+    sides: ["For Quinn Drafting", "For David Tarpey Agricultural Advisory"],
+    clauses: [
+      ["Work", "Site location maps, plans, elevations and sections for farm buildings, to the Practice's brief for each job."],
+      ["Rates", "€380 for a standard drawing set and €90 for each revision after the second. Site surveys are €150 within 40 km of Gort."],
+      ["Turnaround", "Drawings within ten working days of the brief, revisions within three."],
+      ["Files", "Each drawing set is sent as PDF and filed in the farmer's folder. The Practice may use the drawings for the job they were made for."]
     ]
   },
   "variation": {
-    title: "Contract Variation, Senior Installer", ref: "KB-HR-2026-022",
-    intro: "This letter varies the contract of employment between Kilbride Group Ltd (“the Company”) and Séamus Byrne (“the Employee”) dated 4 April 2016. All other terms stay the same.",
-    sides: ["For Kilbride Group Ltd", "Employee"],
+    title: "Contract Variation, Agricultural Advisor", ref: "DT-HR-2026-004",
+    intro: "This letter varies the contract of employment between David Tarpey Agricultural Advisory (“the Practice”) and Eoin Kilkelly (“the Employee”) dated 2 March 2021. All other terms stay the same.",
+    sides: ["For David Tarpey Agricultural Advisory", "Employee"],
     clauses: [
-      ["Role", "Senior installer, based at the Ballincollig depot, effective 1 December 2026."],
-      ["Pay", "Annual salary rises to €58,500, paid monthly. On-call weeks are paid at €180 each, on a rota of one week in four."],
-      ["Hours", "Thirty-nine hours a week across five days. Call-outs during an on-call week count toward overtime at time and a half."],
-      ["Vehicle", "A company van and fuel card for business use. Private use is limited to travel between home and the depot."],
-      ["Training", "The Company pays for RGII renewal and heat pump certification. Fees are repayable on a sliding scale if the Employee leaves within twelve months."]
+      ["Role", "Agricultural advisor, covering Connemara and the Clifden area, effective 1 January 2027."],
+      ["Base", "The Employee may start and finish farm visit days from home when the visits are west of Oughterard."],
+      ["Mileage", "Business mileage is paid at the Practice's mileage rate, claimed monthly on the mileage sheet and approved by the Principal."],
+      ["Training", "The Practice pays for one advisor training course a year, agreed in advance."]
     ]
   },
-  "site-access": {
-    title: "Site Access Agreement, Riverside Quarter", ref: "RD-SA-0912", org: "RIVERSIDE DEVELOPMENTS", addr: "Lapps Quay, Cork",
-    intro: "This agreement is made between Riverside Developments Ltd (“the Developer”) and Kilbride Group Ltd (“the Supplier”) for deliveries to the Riverside Quarter site on Monahan Road, Cork.",
-    sides: ["For Riverside Developments Ltd", "For Kilbride Group Ltd"],
+  "fee-quote": {
+    title: "Fee Quote, Planning and TAMS", ref: "DT-FQ-2026-058",
+    intro: "Fee quote from David Tarpey Agricultural Advisory to John Fahy, Ballymore Farm, for planning and a TAMS application for a four-bay slatted shed. Signing below accepts the quote.",
+    sides: ["For David Tarpey Agricultural Advisory", "Accepted by the Farmer"],
     clauses: [
-      ["Access", "Deliveries run Monday to Friday, 07:30 to 16:00, through Gate B. Vehicles over 7.5 tonnes need 24 hours' notice to the site office."],
-      ["Safety", "Drivers hold a current Safe Pass, wear site PPE and complete the site induction before their first delivery."],
-      ["Storage", "Materials may be stored in compound C2. They stay at the Supplier's risk until handed over to the Developer's foreman."],
-      ["Insurance", "The Supplier holds public liability cover of at least €6.5 million and provides a certificate on request."]
-    ]
-  },
-  "payment-plan": {
-    title: "Payment Plan Agreement", ref: "KB-PP-2026-007",
-    intro: "This agreement is made between Kilbride Group Ltd (“Kilbride Group”) and Dunne & Sons Ltd of Bishopstown, Cork (“the Customer”) to clear the overdue balance on the Customer's trade account.",
-    sides: ["For Kilbride Group Ltd", "For Dunne & Sons Ltd"],
-    clauses: [
-      ["Balance", "€28,410 is overdue across nine invoices, the oldest being INV-10233. The Customer accepts the balance as correct."],
-      ["Instalments", "Six monthly payments of €4,735 by direct debit, starting 15 December 2026."],
-      ["Account status", "The account stays on stop until two instalments clear. It then reopens with a €10,000 limit, with orders above that paid on delivery."],
-      ["Default", "If an instalment is more than seven days late, the full remaining balance falls due at once."],
-      ["Guarantee", "The personal guarantee in section four of the 2011 credit application stays in force until the balance is cleared."]
-    ]
-  },
-  "van-hire": {
-    title: "Vehicle Hire Agreement", ref: "CVR-H-5530", org: "CORK VAN RENTALS", addr: "Tramore Road, Cork",
-    intro: "This agreement is made between Cork Van Rentals Ltd (“the Owner”) and Kilbride Group Ltd (“the Hirer”) for the hire of the vehicles listed below.",
-    sides: ["For Cork Van Rentals Ltd", "For Kilbride Group Ltd"],
-    clauses: [
-      ["Vehicles", "Four Ford Transit Custom vans on twelve month hire from 6 January 2027, replacing Vans 01 to 04."],
-      ["Charges", "€1,140 per van per month including servicing and tyres. Fuel, tolls and fines are paid by the Hirer."],
-      ["Mileage", "36,000 km per van per year. Extra mileage is charged at €0.12 per km at the end of the hire."],
-      ["Insurance", "Fully comprehensive cover for named drivers aged 25 and over who have held a full licence for two years."]
-    ]
-  },
-  "framework": {
-    title: "Framework Agreement 2026", ref: "KB-FW-2026-003",
-    intro: "This framework is made between Kilbride Group Ltd and Casey Builders Ltd of Carrigaline, Cork. It sets the discount tiers and payment terms for 2026.",
-    sides: ["For Kilbride Group Ltd", "For Casey Builders Ltd"],
-    clauses: [
-      ["Discount tiers", "Tier two applies from €40,000 of annual spend. Casey Builders passed this threshold in August 2026."],
-      ["Pricing", "Prices follow the June supplier agreement with Munster Plumbing Supplies. Changes there flow through without a separate negotiation."],
-      ["Termination", "Either party may end the framework on sixty days' notice. Nothing here prevents the account being placed on stop for non-payment."]
-    ]
-  },
-  "quote": {
-    title: "Quote Acceptance, Q-2291", ref: "Q-2291",
-    intro: "Quote Q-2291 from Kilbride Group Ltd to Ó Riain Builders, Glanmire, for the heating package at Ashgrove, units 1 to 6. Signing below accepts the quote.",
-    sides: ["For Kilbride Group Ltd", "Accepted for the customer"],
-    clauses: [
-      ["Scope", "Six air-to-water heat pumps with cylinders, manifolds and underfloor pipework, delivered in two drops to suit the build programme."],
-      ["Price", "€61,880 plus VAT at 23%, held for thirty days from the date of the quote."],
-      ["Payment", "30% on acceptance. The balance is due thirty days after the final delivery."]
-    ]
-  },
-  "licence": {
-    title: "Licence Agreement, Mallow Yard", ref: "KB-LIC-2026-002",
-    intro: "This licence is made between Blackwater Estates Ltd (“the Licensor”) and Kilbride Group Ltd (“the Licensee”) for use of the yard at Annabella, Mallow.",
-    sides: ["For Blackwater Estates Ltd", "For Kilbride Group Ltd"],
-    clauses: [
-      ["Use", "Open storage of pipe, cylinders and building materials, and parking for up to six company vans."],
-      ["Fee", "€2,350 a month plus VAT, paid monthly in advance. The licence runs from month to month."],
-      ["Ending", "Either party may end the licence on one month's written notice. The yard is handed back clear of stock."]
-    ]
-  },
-  "nda": {
-    title: "Mutual Non-Disclosure Agreement", ref: "KB-NDA-2026-019",
-    intro: "This agreement is made between Kilbride Group Ltd and Lee Valley Mechanical Ltd ahead of talks about a joint tender for the Mercy Hospital plant room upgrade.",
-    sides: ["For Kilbride Group Ltd", "For Lee Valley Mechanical Ltd"],
-    clauses: [
-      ["Confidential information", "Pricing, supplier terms, drawings and anything marked confidential that either party shares during the talks."],
-      ["Use", "Confidential information is used only to prepare the joint tender, and shared only with staff who need it for that purpose."],
-      ["Duration", "These obligations last for two years from signing, whether or not the tender goes ahead."]
+      ["Scope", "Site visit, drawings through Quinn Drafting, the planning application and notices, then the TAMS application once planning is granted."],
+      ["Fee", "€1,450 plus VAT for planning and €650 plus VAT for the TAMS application. The council fee is extra and paid by the Farmer."],
+      ["Payment", "Half the planning fee on acceptance, the rest when the application is lodged. The TAMS fee is invoiced when it is lodged."]
     ]
   }
 };
 
 /* What "From Canvas" offers. `doc` points at SIGN_DOCS. */
 export const SIGN_CANVAS_PICKS = [
-  { name: "Casey Builders framework 2026.pdf", where: "Clients / Casey Builders", meta: "2 pages", doc: "framework" },
-  { name: "Quote template.pdf", where: "Templates", meta: "2 pages", doc: "quote" },
-  { name: "Mallow yard licence.pdf", where: "Company OS / Property", meta: "2 pages", doc: "licence" },
-  { name: "Lee Valley Mechanical NDA.pdf", where: "Clients / Lee Valley Mechanical", meta: "2 pages", doc: "nda" }
+  { name: "Annual advisory agreement 2027.pdf", where: "Practice / Agreements", meta: "2 pages", doc: "annual" },
+  { name: "Farm data authorisation.pdf", where: "Templates", meta: "2 pages", doc: "authorisation" },
+  { name: "Fee quote, planning and TAMS.pdf", where: "Farmers / John Fahy, Ballymore", meta: "2 pages", doc: "fee-quote" },
+  { name: "Planning consent letter.pdf", where: "Planning", meta: "2 pages", doc: "planning-consent" }
 ];
 
 /* Envelopes in the Sent list, newest work first. `party` is the signature column (0 left, 1 right). */
 export const SIGN_ENVELOPES = [
-  { id: "env-casey", title: "Casey Builders trade terms 2027", doc: "trade-terms", status: "waiting", sentAgo: 3 * D + 2 * H,
-    message: "Hi Dermot, here are the 2027 trade terms we went through on Tuesday. Sign where marked and they apply from 1 January. Martin",
+  { id: "env-fahy", title: "John Fahy annual advisory agreement 2027", doc: "annual", status: "waiting", sentAgo: 2 * D + 3 * H,
+    message: "Hi John, your agreement for 2027, the same cover as this year. Sign where marked and Bríd will send the February invoice. David",
     signers: [
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 0, me: true, state: "signed", signedAgo: 3 * D + 2 * H - 4 },
-      { name: "Dermot Casey", email: "dermot@caseybuilders.ie", party: 1, state: "viewed", viewedAgo: D + 3 * H }
+      { name: "David Tarpey", email: "david@tarpeyadvisory.ie", party: 0, me: true, state: "signed", signedAgo: 2 * D + 3 * H - 4 },
+      { name: "John Fahy", email: "john.fahy@example.ie", party: 1, state: "viewed", viewedAgo: D + 2 * H }
     ] },
-  { id: "env-lease", title: "Ballincollig depot lease renewal", doc: "lease", status: "waiting", sentAgo: D + 5 * H,
-    message: "Brian, the renewal as agreed between the solicitors. Sign first and I'll countersign. Martin",
+  { id: "env-hession", title: "Declan Hession planning consent", doc: "planning-consent", status: "waiting", sentAgo: D + 4 * H,
+    message: "Declan, the consent letter for the shed extension so we can lodge it for you. Once you've signed I'll countersign. David",
     signers: [
-      { name: "Brian Hegarty", email: "brian@hegartyproperty.ie", party: 0, state: "signed", viewedAgo: D + 2 * H, signedAgo: 20 * H },
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 1, me: true, state: "waiting" }
+      { name: "Declan Hession", email: "d.hession@example.ie", party: 1, state: "signed", viewedAgo: D + 2 * H, signedAgo: 18 * H },
+      { name: "David Tarpey", email: "david@tarpeyadvisory.ie", party: 0, me: true, state: "waiting" }
     ] },
-  { id: "env-dunne", title: "Dunne & Sons payment plan", doc: "payment-plan", status: "draft", editedAgo: 7 * D + 2 * H, signers: [] },
-  { id: "env-vans", title: "Van fleet hire, Cork Van Rentals", doc: "van-hire", status: "draft", editedAgo: 2 * D + 4 * H,
-    message: "Declan, the hire agreement for the four Transits from January. Tom countersigns for us. Martin",
+  { id: "env-oconnell", title: "O'Connell TAMS supplier declaration", doc: "tams-supplier", status: "draft", editedAgo: D + 5 * H,
+    message: "Noreen, the declaration to go with your spreader quote for Mary O'Connell. Orla signs for the office. David",
     signers: [
-      { name: "Declan Murphy", email: "declan@corkvanrentals.ie", party: 0, state: "waiting" },
-      { name: "Tom Walsh", email: "tom@kilbridegroup.ie", party: 1, state: "waiting" }
+      { name: "Noreen Cahill", email: "noreen@burrenagri.example.ie", party: 0, state: "waiting" },
+      { name: "Orla Mannion", email: "orla@tarpeyadvisory.ie", party: 1, state: "waiting" }
     ] },
-  { id: "env-seamus", title: "Séamus Byrne contract variation", doc: "variation", status: "signed", sentAgo: 9 * D,
-    message: "Séamus, your updated contract with the new rate and on-call terms. Martin",
+  { id: "env-murphy", title: "Kathleen Murphy farm data authorisation", doc: "authorisation", status: "draft", editedAgo: 4 * D + 2 * H, signers: [] },
+  { id: "env-cunningham", title: "Brendan Cunningham annual advisory agreement 2027", doc: "annual", status: "signed", sentAgo: 6 * D,
+    message: "Brendan, your 2027 agreement as we went through on the phone. David",
     signers: [
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 0, me: true, state: "signed", signedAgo: 9 * D - 10 },
-      { name: "Séamus Byrne", email: "seamus@kilbridegroup.ie", party: 1, state: "signed", viewedAgo: 8 * D + 6 * H, signedAgo: 8 * D }
+      { name: "David Tarpey", email: "david@tarpeyadvisory.ie", party: 0, me: true, state: "signed", signedAgo: 6 * D - 10 },
+      { name: "Brendan Cunningham", email: "b.cunningham@example.ie", party: 1, state: "signed", viewedAgo: 5 * D + 5 * H, signedAgo: 5 * D + 4 * H }
     ] },
-  { id: "env-munster", title: "Munster Plumbing supply agreement 2027", doc: "supply", status: "signed", sentAgo: 16 * D,
-    message: "Cathal, the 2027 supply agreement with the copper clause as discussed. Martin",
+  { id: "env-eoin", title: "Eoin Kilkelly contract variation", doc: "variation", status: "signed", sentAgo: 12 * D,
+    message: "Eoin, the variation for the Connemara base and mileage, as we agreed. David",
     signers: [
-      { name: "Cathal Moore", email: "cathal@munsterplumbing.ie", party: 0, state: "signed", viewedAgo: 15 * D + 4 * H, signedAgo: 13 * D + 2 * H },
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 1, me: true, state: "signed", signedAgo: 13 * D }
+      { name: "David Tarpey", email: "david@tarpeyadvisory.ie", party: 0, me: true, state: "signed", signedAgo: 12 * D - 10 },
+      { name: "Eoin Kilkelly", email: "eoin@tarpeyadvisory.ie", party: 1, state: "signed", viewedAgo: 11 * D + 6 * H, signedAgo: 11 * D }
     ] },
-  { id: "env-fitz", title: "Fitzgerald Heating credit application", doc: "credit", status: "signed", sentAgo: 22 * D,
-    message: "Máire, the credit application for your new account. Aoife countersigns once the references are back. Martin",
+  { id: "env-quinn", title: "Quinn Drafting services agreement 2027", doc: "drafting", status: "signed", sentAgo: 18 * D,
+    message: "Tom, the 2027 drafting agreement with the new revision rate. David",
     signers: [
-      { name: "Máire Fitzgerald", email: "maire@fitzheating.ie", party: 1, state: "signed", viewedAgo: 22 * D - 50, signedAgo: 21 * D + 3 * H },
-      { name: "Aoife Nolan", email: "aoife@kilbridegroup.ie", party: 0, state: "signed", signedAgo: 21 * D }
-    ] },
-  { id: "env-riverside", title: "Riverside Developments site access agreement", doc: "site-access", status: "signed", sentAgo: 30 * D,
-    message: "Gráinne, the site access agreement for deliveries to Riverside Quarter. Martin",
-    signers: [
-      { name: "Gráinne Walsh", email: "grainne@riversidedev.ie", party: 0, state: "signed", viewedAgo: 30 * D - 40, signedAgo: 29 * D + H },
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 1, me: true, state: "signed", signedAgo: 29 * D }
+      { name: "Tom Quinn", email: "tom@quinndrafting.example.ie", party: 0, state: "signed", viewedAgo: 18 * D - 40, signedAgo: 17 * D + 2 * H },
+      { name: "David Tarpey", email: "david@tarpeyadvisory.ie", party: 1, me: true, state: "signed", signedAgo: 17 * D }
     ] }
 ];

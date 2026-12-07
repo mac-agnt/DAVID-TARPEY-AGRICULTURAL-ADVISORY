@@ -8,7 +8,69 @@ import type { ReactNode } from "react";
 /* `body` takes a prefix for its gradient ids, so two copies of one logo on a page never share an id. */
 export type Mark = { name: string; viewBox: string; tile: string; body: (p: string) => ReactNode };
 
+/* A plain mark for a tool with no logo we can use: a neutral glyph or wordmark, never an imitation of an official logo or crest. */
+const plain = (d: string) => <path d={d} fill="none" stroke="#33475b" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />;
+const word = (text: string, size: number, color: string) => (
+  <text x="12" y="12" dy=".35em" textAnchor="middle" fontSize={size} fontWeight="700" fill={color} fontFamily="system-ui, -apple-system, Segoe UI, sans-serif" letterSpacing="-.02em">
+    {text}
+  </text>
+);
+
 export const MARKS: Record<string, Mark> = {
+  /* AgFood, ROS and the office phone system have no mark we can use, so they wear generic ones. */
+  agfood: { name: "AgFood", viewBox: "0 0 24 24", tile: "#fff", body: () => word("AgFood", 6.4, "#2f5d3a") },
+  ros: { name: "ROS", viewBox: "0 0 24 24", tile: "#fff", body: () => word("ROS", 8.6, "#33475b") },
+  telephone: { name: "Office phone system", viewBox: "0 0 24 24", tile: "#fff", body: () => plain("M6.6 3.8h3l1.5 4-2 1.4a11 11 0 0 0 5.7 5.7l1.4-2 4 1.5v3a1.8 1.8 0 0 1-2 1.8A15.4 15.4 0 0 1 4.8 5.8a1.8 1.8 0 0 1 1.8-2Z") },
+  stripe: {
+    name: "Stripe",
+    viewBox: "0 0 24 24",
+    tile: "#635bff",
+    body: () => (
+      <path fill="#fff" d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z" />
+    ),
+  },
+  googledrive: {
+    name: "Google Drive",
+    viewBox: "0 0 87.3 78",
+    tile: "#fff",
+    body: () => (
+      <>
+        <path fill="#0066da" d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" />
+        <path fill="#00ac47" d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" />
+        <path fill="#ea4335" d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" />
+        <path fill="#00832d" d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" />
+        <path fill="#2684fc" d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" />
+        <path fill="#ffba00" d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" />
+      </>
+    ),
+  },
+  excel: {
+    name: "Excel",
+    viewBox: "0 0 32 32",
+    tile: "#fff",
+    body: (p) => (
+      <>
+        <defs>
+          <linearGradient id={p + "bmexcelA"} x1="4.494" x2="13.832" y1="-2092.086" y2="-2075.914" gradientTransform="translate(0 2100)" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#18884f" />
+            <stop offset=".5" stopColor="#117e43" />
+            <stop offset="1" stopColor="#0b6631" />
+          </linearGradient>
+        </defs>
+        <path fill="#185c37" d="M19.581 15.35L8.512 13.4v14.409A1.19 1.19 0 0 0 9.705 29h19.1A1.19 1.19 0 0 0 30 27.809V22.5Z" />
+        <path fill="#21a366" d="M19.581 3H9.705a1.19 1.19 0 0 0-1.193 1.191V9.5L19.581 16l5.861 1.95L30 16V9.5Z" />
+        <path fill="#107c41" d="M8.512 9.5h11.069V16H8.512Z" />
+        <path d="M16.434 8.2H8.512v16.25h7.922a1.2 1.2 0 0 0 1.194-1.191V9.391A1.2 1.2 0 0 0 16.434 8.2" opacity=".1" />
+        <path d="M15.783 8.85H8.512V25.1h7.271a1.2 1.2 0 0 0 1.194-1.191V10.041a1.2 1.2 0 0 0-1.194-1.191" opacity=".2" />
+        <path d="M15.783 8.85H8.512V23.8h7.271a1.2 1.2 0 0 0 1.194-1.191V10.041a1.2 1.2 0 0 0-1.194-1.191" opacity=".2" />
+        <path d="M15.132 8.85h-6.62V23.8h6.62a1.2 1.2 0 0 0 1.194-1.191V10.041a1.2 1.2 0 0 0-1.194-1.191" opacity=".2" />
+        <path fill={"url(#" + p + "bmexcelA)"} d="M3.194 8.85h11.938a1.193 1.193 0 0 1 1.194 1.191v11.918a1.193 1.193 0 0 1-1.194 1.191H3.194A1.19 1.19 0 0 1 2 21.959V10.041A1.19 1.19 0 0 1 3.194 8.85" />
+        <path fill="#fff" d="m5.7 19.873l2.511-3.884l-2.3-3.862h1.847L9.013 14.6c.116.234.2.408.238.524h.017q.123-.281.26-.546l1.342-2.447h1.7l-2.359 3.84l2.419 3.905h-1.809l-1.45-2.711A2.4 2.4 0 0 1 9.2 16.8h-.024a1.7 1.7 0 0 1-.168.351l-1.493 2.722Z" />
+        <path fill="#33c481" d="M28.806 3h-9.225v6.5H30V4.191A1.19 1.19 0 0 0 28.806 3" />
+        <path fill="#107c41" d="M19.581 16H30v6.5H19.581Z" />
+      </>
+    ),
+  },
   xero: {
     name: "Xero",
     viewBox: "0 0 256 256",
@@ -119,5 +181,6 @@ export const MARKS: Record<string, Mark> = {
 /** The mark for a tool, by id or by the name people write ("HubSpot", "hubspot", "WhatsApp Business"). */
 export const markOf = (tool: string): Mark | undefined => {
   const key = String(tool || "").trim().toLowerCase().replace(/\s+/g, "");
-  return MARKS[key] || MARKS[key.replace(/business$/, "")];
+  const alias: Record<string, string> = { drive: "googledrive", phone: "telephone", dafm: "agfood", dafmagfood: "agfood", revenueros: "ros", sageaccounting: "sage", excelmileagesheet: "excel" };
+  return MARKS[key] || MARKS[key.replace(/business$/, "")] || MARKS[alias[key]];
 };

@@ -5,6 +5,10 @@ import { KPI_DEFS } from "../../logic/data";
 import BriefWidget from "./brief/BriefWidget";
 import { Ico } from "./work/Ico";
 import HomeBots from "./HomeBots";
+import { practiceBrief } from "../../logic/agri/agents";
+import { advisorLoad, advisors, assignRequest, decideExpense, eur2, farmerOf, fmtDay, open as openAgri, staffName, toast, useAgri } from "../../logic/agri/store";
+import { at as atDay, dayIso } from "../../logic/agri/seed";
+import { AgentBadge } from "./agri/bits";
 
 /* Home's right rail: the flip clock, then the widgets the owner chose (Morning brief,
    Agents, My work, Today's numbers, Site visits, Activity) as cards. Edit adds
@@ -214,7 +218,7 @@ function VisitsWidget({ v, i, edit, leaving, remove }: W) {
       className={cls("hm-w", edit && "is-edit", leaving && "is-leaving")}
       style={{ "--i": i } as CSSProperties}
       title="Site visits this week"
-      meta={visits.length + " booked" + (flagged ? " · " + flagged + " needs an installer" : "")}
+      meta={visits.length + " booked" + (flagged ? " · " + flagged + " needs an advisor" : "")}
       actions={edit ? <Remove what="Site visits" on={remove} /> : undefined}
     >
       {visits.map((x) => {
@@ -230,7 +234,7 @@ function VisitsWidget({ v, i, edit, leaving, remove }: W) {
               <b>{what}</b>
               {where.length > 0 && <small>{where.join(" · ")}</small>}
             </span>
-            <i className="hm-visit-dot" style={{ "--c": x.dot } as CSSProperties} aria-label={x.dot === "var(--warn)" ? "Needs an installer" : "Booked"} />
+            <i className="hm-visit-dot" style={{ "--c": x.dot } as CSSProperties} aria-label={x.dot === "var(--warn)" ? "Needs an advisor" : "Booked"} />
           </div>
         );
       })}
@@ -269,6 +273,64 @@ function ActivityWidget({ v, i, edit, leaving, remove }: W) {
   );
 }
 
+
+/* The practice briefing: what David needs to know or decide today. Each line opens the
+   workspace filtered to it; the two quick decisions act in place and show everywhere. */
+function PracticeWidget({ i }: { i: number }) {
+  const a = useAgri();
+  const items = practiceBrief(a).slice(0, 7);
+  const room = advisors().map((x) => advisorLoad(x.id, a)).sort((x, y) => x.utilisation - y.utilisation)[0];
+  const pending = a.expenses.filter((e) => e.status === "pending").sort((x, y) => y.amount - x.amount);
+  return (
+    <Card className="hm-w" style={{ "--i": i } as CSSProperties} title="Practice today" meta={items.length ? items.length + " things to know or decide" : "All clear"}>
+      <div className="hm-practice">
+        {items.map((it) => {
+          const reqId = it.id.startsWith("cb-") ? it.id.slice(3) : null;
+          const req = reqId ? a.requests.find((r) => r.id === reqId) : null;
+          const alt = req && room.staff.id !== req.assignee ? room.staff : advisors().find((s) => s.id !== req?.assignee);
+          return (
+            <div key={it.id} className={cls("hm-pr", "is-" + it.tone)}>
+              <button type="button" className="hm-pr-main" onClick={() => openAgri(it.open.page, it.open.ui as never)}>
+                {it.agent ? <AgentBadge agent={it.agent} size={18} label={false} /> : <i className="hm-pr-dot" aria-hidden="true" />}
+                <span><b>{it.title}</b><small>{it.note}</small></span>
+              </button>
+              {req && alt && (
+                <Btn size="sm" onClick={() => { assignRequest(req.id, alt.id, atDay(0, "17:00"), a.roleStaff); toast((farmerOf(req.farmerId)?.name ?? "Caller") + " is now with " + alt.name + ", callback today 17:00"); }}>Give to {alt.first}</Btn>
+              )}
+              {it.id === "exp" && pending[0] && (
+                <Btn size="sm" onClick={() => { decideExpense(pending[0].id, true); toast("Approved " + staffName(pending[0].staff) + "'s " + eur2(pending[0].amount) + " " + pending[0].kind.toLowerCase()); }}>Approve {eur2(pending[0].amount)}</Btn>
+              )}
+            </div>
+          );
+        })}
+        {items.length === 0 && <span className="hm-pr-clear">Nothing needs you right now.</span>}
+      </div>
+    </Card>
+  );
+}
+
+/** This week's farm visits, from the practice planner. */
+function FarmVisitsWidget({ i, edit, leaving, remove }: W) {
+  const a = useAgri();
+  const list = a.visits.filter((x) => x.date >= dayIso(0) && x.date <= dayIso(6)).sort((x, y) => (x.date + x.start < y.date + y.start ? -1 : 1));
+  return (
+    <Card className={cls("hm-w", edit && "is-edit", leaving && "is-leaving")} style={{ "--i": i } as CSSProperties} title="Farm visits"
+      meta={list.length + " in the next seven days"}
+      actions={edit ? <Remove what="Farm visits" on={remove} /> : <OpenPage what="Time & Visits" on={() => openAgri("Time", { view: "planner" } as never)} />}>
+      {list.slice(0, 5).map((x) => {
+        const f = farmerOf(x.farmerId)!;
+        return (
+          <div key={x.id} className="hm-visit">
+            <span className="hm-when"><small>{fmtDay(x.date)}</small><b>{x.start}</b></span>
+            <span className="hm-visit-what"><b>{f.name}</b><small>{x.purpose} · {staffName(x.staff).split(" ")[0]}</small></span>
+            <i className="hm-visit-dot" style={{ "--c": x.status === "done" ? "var(--faint)" : "var(--accent)" } as CSSProperties} aria-hidden="true" />
+          </div>
+        );
+      })}
+    </Card>
+  );
+}
+
 /* ── the rail ──────────────────────────────────────────────────────────── */
 
 export default function HomeWidgetRail({ v }: Props) {
@@ -278,6 +340,7 @@ export default function HomeWidgetRail({ v }: Props) {
   let n = 0;
   const w = (key: string, remove: () => void) => ({ v, i: n++, edit, leaving: !!out[key], remove: () => leave(key, remove) });
   const parts: ReactNode[] = [];
+  parts.push(<PracticeWidget key="practice" i={n++} />);
   if (show.brief) {
     const p = w("brief", v.removeBrief);
     parts.push(<BriefWidget key="brief" v={v} index={p.i} leaving={p.leaving} onRemove={p.remove} />);
@@ -286,7 +349,7 @@ export default function HomeWidgetRail({ v }: Props) {
   if (show.inbox) parts.push(<HomeBots key="inbox" {...w("inbox", v.removeInbox)} />);
   if (show.work) parts.push(<WorkWidget key="work" {...w("work", v.removeWork)} />);
   if (show.kpi) parts.push(<KpiWidget key="kpi" {...w("kpi", v.removeKpi)} />);
-  if (show.visits) parts.push(<VisitsWidget key="visits" {...w("visits", v.removeVisits)} />);
+  if (show.visits) parts.push(<FarmVisitsWidget key="visits" {...w("visits", v.removeVisits)} />);
   if (show.activity) parts.push(<ActivityWidget key="activity" {...w("activity", v.removeActivity)} />);
 
   return (
